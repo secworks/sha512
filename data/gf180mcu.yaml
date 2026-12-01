@@ -1,0 +1,10 @@
+DESIGN_NAME: sha512
+PDK: gf180mcuD
+VERILOG_FILES:
+  - dir::../src/rtl/sha512.v
+  - dir::../src/rtl/sha512_core.v
+  - dir::../src/rtl/sha512_h_constants.v
+  - dir::../src/rtl/sha512_k_constants.v
+  - dir::../src/rtl/sha512_w_mem.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100 # ns (10 MHz)
