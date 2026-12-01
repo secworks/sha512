@@ -1,0 +1,13 @@
+DESIGN_NAME: sha512
+PDK: sky130A
+VERILOG_FILES:
+  - dir::../src/rtl/sha512.v
+  - dir::../src/rtl/sha512_core.v
+  - dir::../src/rtl/sha512_h_constants.v
+  - dir::../src/rtl/sha512_k_constants.v
+  - dir::../src/rtl/sha512_w_mem.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 39.27
+FP_CORE_UTIL: 25
+MAX_FANOUT_CONSTRAINT: 10
+PL_TARGET_DENSITY_PCT: 30
