@@ -652,6 +652,39 @@ module tb_sha512();
 
 
   //----------------------------------------------------------------
+  // block_readback_test()
+  //
+  // Write a block with distinct words and check that each block
+  // register reads back the word written to it.
+  //----------------------------------------------------------------
+  task block_readback_test;
+    reg [1023 : 0] my_block;
+    integer i;
+    begin
+      $display("*** TC%01d - Block readback test started.", tc_ctr);
+
+      for (i = 0 ; i < 32 ; i = i + 1)
+        my_block[(1023 - 32 * i) -: 32] = 32'hb10c0000 + i;
+      write_block(my_block);
+
+      for (i = 0 ; i < 32 ; i = i + 1)
+        begin
+          read_word(ADDR_BLOCK0 + i);
+          if (read_data != 32'hb10c0000 + i)
+            begin
+              $display("TC%01d: ERROR. Read 0x%08x from 0x%02x, expected 0x%08x.",
+                       tc_ctr, read_data, ADDR_BLOCK0 + i, 32'hb10c0000 + i);
+              error_ctr = error_ctr + 1;
+            end
+        end
+
+      $display("*** TC%01d - Block readback test done.", tc_ctr);
+      tc_ctr = tc_ctr + 1;
+    end
+  endtask // block_readback_test
+
+
+  //----------------------------------------------------------------
   // work_factor_test()
   //
   // Perform test of the work factor function.
@@ -720,6 +753,7 @@ module tb_sha512();
       init_sim();
       reset_dut();
       check_name_version();
+      block_readback_test();
 
       // dump_dut_state();
       // write_word(ADDR_BLOCK0, 32'hdeadbeef);
