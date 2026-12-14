@@ -277,7 +277,7 @@ module sha512(
                 tmp_read_data = digest_reg[(15 - (address - ADDR_DIGEST0)) * 32 +: 32];
 
               if ((address >= ADDR_BLOCK0) && (address <= ADDR_BLOCK31))
-                tmp_read_data = block_reg[address[4 : 0]];
+                tmp_read_data = block_reg[block_addr];
 
               case (address)
                 ADDR_NAME0:
